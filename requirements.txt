@@ -1,0 +1,27 @@
+# ALSI — Anime Lossless Slicer & Integrator
+# 依赖清单
+
+# ── 核心 ──
+pyyaml>=6.0                    # YAML 配置解析
+typer>=0.12                    # CLI 框架 (拖拽支持)
+
+# ── 压缩包处理 (Branch-01) ──
+py7zr>=0.22                    # 7z 解压支持
+
+# ── 媒体处理 (Branch-02) ──
+# FFmpeg/ffprobe 需在系统 PATH 中
+# mkvtoolnix 需在系统 PATH 中
+
+# ── Safe-Zone 预览 (Branch-03) ──
+# 依赖系统硬件解码器驱动
+
+# ── API 服务 (Branch-04) ──
+# fastapi>=0.110
+# uvicorn>=0.29
+
+# ── Bot 适配器 (Branch-05) ──
+# discord.py>=2.4
+
+# ── 开发工具 ──
+pytest>=8.0
+pytest-asyncio>=0.24

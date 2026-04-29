@@ -1,0 +1,44 @@
+# ALSI .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# ALSI workspace & output
+temp_workspace/
+output/
+*.jsonl
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archives
+*.7z
+*.zip
+*.rar
+
+# Config overrides (keep template)
+config.local.yaml
+
+# Claude
+.claude/
+
+# Gemini temp files
+gemini-code-*.md
+
+# Test artifacts
+.pytest_cache/

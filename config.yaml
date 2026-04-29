@@ -1,0 +1,116 @@
+# ALSI 全局配置文件
+# Anime Lossless Slicer & Integrator v1.0
+
+project:
+  name: "Anime Lossless Slicer & Integrator"
+  version: "1.0.0"
+  description: "动画无损场景提取与合集工具"
+
+# ── 工作区配置 (Branch-01) ──────────────────────────────
+
+workspace:
+  temp_dir: "./temp_workspace"      # 临时文件工作区
+  output_dir: "./output"            # 最终输出目录
+  cleanup: true                     # 任务结束后清理临时文件
+  min_disk_space_gb: 10.0           # 最低可用磁盘空间 (GB)
+
+# ── 扫描器配置 (Branch-01) ──────────────────────────────
+
+scanner:
+  supported_extensions:
+    - ".mkv"
+    - ".zip"
+    - ".7z"
+  recursive: true                   # 递归扫描子目录
+  follow_symlinks: false            # 是否跟随符号链接
+
+# ── 解压器配置 (Branch-01) ──────────────────────────────
+
+extractor:
+  recursive_extract: true           # 递归解压嵌套压缩包
+  overwrite: false                  # 不覆盖已存在文件 (重命名)
+  remove_archive_after: false       # 解压后是否删除压缩包
+
+# ── 一致性校验配置 (Branch-02) ──────────────────────────
+
+validator:
+  strategy: "auto-align"            # strict | auto-align | skip
+  checks:
+    - resolution                    # 分辨率
+    - fps                           # 帧率
+    - pixel_format                  # 像素格式 (8bit/10bit)
+    - codec                         # 编码格式
+    - audio_channels                # 音轨通道数
+  reference: "first"                # auto-align 时以第几集为准: first | config
+  reference_file: ""                # 手动指定参考文件路径 (reference=config 时)
+
+# ── 提取器配置 (Branch-02) ──────────────────────────────
+
+extraction:
+  chapter_keyword: "scene"          # 章节过滤关键词
+  case_sensitive: false             # 是否区分大小写
+  i_frame_align: true               # 切点吸附 I-Frame
+  retry_count: 1                    # ffmpeg 失败重试次数
+  concat_method: "demuxer"          # concat 方式: demuxer | protocol
+
+# ── 日志配置 ─────────────────────────────────────────────
+
+logging:
+  format: "jsonl"                   # 日志格式
+  output: "./session_log.jsonl"     # 日志文件路径
+  level: "INFO"                     # DEBUG | INFO | WARNING | ERROR
+  console: true                     # 同时输出到控制台
+  max_file_size_mb: 100             # 单文件最大体积，超过则轮转
+
+# ── FFmpeg 路径配置 ─────────────────────────────────────
+
+ffmpeg:
+  path: "ffmpeg"                    # ffmpeg 路径 (或自定义路径)
+  ffprobe_path: "ffprobe"           # ffprobe 路径 (或自定义路径)
+  mkvpropedit_path: "mkvpropedit"   # mkvpropedit 路径
+  extra_args: []                    # 额外全局参数
+
+# ── Safe-Zone 预览配置 (Branch-03) ──────────────────────
+
+preview:
+  proxy_resolution: "720p"          # 代理缓存分辨率
+  proxy_bitrate: "2M"               # 代理缓存码率
+  hardware_decoder: "auto"          # auto | nvdec | videotoolbox | software
+  cache_size_mb: 2048               # RAM 缓存上限 (MB)
+
+# ── 后处理配置 (Branch-04) ─────────────────────────────
+
+post_process:
+  metadata:
+    rewrite_chapters: true          # 重写合集章节表
+    chapter_format: "Episode {n} - {title}"  # 章节格式
+    inherit_language_tags: true     # 继承流语言标签
+    preserve_cover: true            # 保留封面
+
+  cleanup:
+    remove_temp_files: true         # 任务完成后删除临时片段
+    remove_archives: false          # 是否删除原始压缩包
+
+# ── API 配置 (Branch-04) ────────────────────────────────
+
+api:
+  enabled: false                    # 是否启用 API 服务
+  host: "127.0.0.1"
+  port: 8321                        # ALSI
+  workers: 4
+  webhook_url: ""                   # 回调通知 URL
+  webhook_events:
+    - task_started
+    - task_completed
+    - task_failed
+
+# ── Bot 配置 (Branch-05) ────────────────────────────────
+
+bot:
+  discord:
+    enabled: false
+    token: ""
+    channel_id: ""
+  lark:
+    enabled: false
+    webhook_url: ""
