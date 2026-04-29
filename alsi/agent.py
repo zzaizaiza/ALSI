@@ -113,10 +113,11 @@ class ALSIAgent:
             extractor = self._get_module("extractor")
             self._ctx.raw_files = await extractor.process(self._ctx)
 
-            # Branch-01: Flatten
+            # Branch-01: Flatten (files already in workspace from extractor)
             await self._transition(AgentState.FLATTENING)
-            flattener = self._get_module("flattener")
-            self._ctx.flattened_files = await flattener.flatten(self._ctx)
+            self._ctx.flattened_files = [
+                f for f in self._ctx.raw_files if f.suffix.lower() == ".mkv"
+            ]
 
             self._ctx.completed_at = time.time()
             await self._transition(AgentState.COMPLETED)

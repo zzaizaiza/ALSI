@@ -36,7 +36,7 @@ class ArchiveExtractor:
         for mkv in direct_mkv:
             dst = ctx.workspace_dir / mkv.name
             if mkv.parent != ctx.workspace_dir:
-                await self._copy_file(mkv, dst)
+                dst = await self._copy_file(mkv, dst)
             final_files.append(dst)
 
         # 需要解压的压缩包
@@ -60,11 +60,12 @@ class ArchiveExtractor:
         """判断是否为压缩文件"""
         return path.suffix.lower() in {".zip", ".7z"}
 
-    async def _copy_file(self, src: Path, dst: Path) -> None:
-        """复制文件到目标目录"""
+    async def _copy_file(self, src: Path, dst: Path) -> Path:
+        """复制文件到目标目录，返回实际写入路径"""
         loop = asyncio.get_event_loop()
         dst = self._resolve_conflict(dst)
         await loop.run_in_executor(None, shutil.copy2, src, dst)
+        return dst
 
     def _extract_archive(self, archive_path: Path, target_dir: Path) -> list[Path]:
         """解压压缩包 (同步，在 executor 中运行)"""
